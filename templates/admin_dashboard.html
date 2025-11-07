@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        font-family: 'Poppins', sans-serif;
+        min-height: 100vh;
+        color: #fff;
+    }
+
+    .dashboard-container {
+        max-width: 1000px;
+        margin: 80px auto;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease;
+    }
+
+    .dashboard-container:hover {
+        transform: scale(1.01);
+    }
+
+    h2 {
+        text-align: center;
+        font-weight: 700;
+        margin-bottom: 25px;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+    }
+
+    table {
+        background: rgba(255,255,255,0.9);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    th {
+        background-color: rgba(0, 0, 0, 0.1);
+        color: #333;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    td {
+        text-align: center;
+        color: #333;
+        vertical-align: middle;
+        font-weight: 500;
+    }
+
+    tr:hover {
+        background-color: rgba(255, 255, 255, 0.7);
+        transition: background 0.3s ease;
+    }
+
+    .btn-info {
+        background-color: #0288d1;
+        border: none;
+        border-radius: 25px;
+        padding: 5px 15px;
+        font-weight: 500;
+        transition: 0.3s;
+        color: #fff;
+    }
+
+    .btn-info:hover {
+        background-color: #0277bd;
+        box-shadow: 0 3px 8px rgba(2, 136, 209, 0.4);
+    }
+
+    .status {
+        font-weight: 600;
+        padding: 5px 12px;
+        border-radius: 12px;
+        color: white;
+    }
+
+    .status.Pending {
+        background-color: #ffb300;
+    }
+
+    .status.Approved {
+        background-color: #00c853;
+    }
+
+    .status.Rejected {
+        background-color: #e53935;
+    }
+
+    @media (max-width: 768px) {
+        .dashboard-container {
+            padding: 20px;
+        }
+
+        table {
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+<div class="dashboard-container">
+    <h2>🛠️ Admin Dashboard</h2>
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Applicant</th>
+                <th>Program</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.id }}</td>
+                <td>{{ app.user.name }}</td>
+                <td>{{ app.program }}</td>
+                <td>
+                    <span class="status {{ app.status }}">{{ app.status }}</span>
+                </td>
+                <td>
+                    <a href="{{ url_for('main.view_application', id=app.id) }}" class="btn btn-info btn-sm">View</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

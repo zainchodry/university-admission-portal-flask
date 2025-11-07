@@ -1,0 +1,87 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ---- Flask ----
+instance/
+*.db
+*.sqlite3
+*.sqlite
+.env
+venv/
+env/
+.venv/
+ENV/
+
+# ---- Logs & Cache ----
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+*.cache
+*.coverage
+.coverage.*
+.cache/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+pytest_cache/
+.pytest_cache/
+celerybeat-schedule
+celerybeat.pid
+
+# ---- IDEs & Editors ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# ---- OS Files ----
+.DS_Store
+Thumbs.db
+
+# ---- Environment / Config ----
+.env.local
+.env.development
+.env.production
+config.json
+config.yaml
+
+# ---- Build & Dist ----
+build/
+dist/
+*.egg-info/
+.eggs/
+*.manifest
+*.spec
+
+# ---- Temporary Files ----
+tmp/
+temp/
+*.bak
+*.tmp
+
+# ---- Migrations ----
+migrations/
+alembic/
+alembic.ini
+
+# ---- Static / Uploads ----
+uploads/
+static/uploads/
+static/profile_pics/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.pdf
+
+# ---- Virtualenv / Pipenv ----
+Pipfile.lock
+poetry.lock
+poetry.toml

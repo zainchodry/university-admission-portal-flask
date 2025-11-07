@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        font-family: 'Poppins', sans-serif;
+        min-height: 100vh;
+        color: #333;
+    }
+
+    .applications-container {
+        max-width: 900px;
+        margin: 80px auto;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        color: #fff;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .applications-container:hover {
+        transform: scale(1.02);
+    }
+
+    h2 {
+        text-align: center;
+        font-weight: 700;
+        margin-bottom: 25px;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+    }
+
+    .btn-success {
+        background: linear-gradient(45deg, #00c853, #64dd17);
+        border: none;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        padding: 10px 20px;
+        color: #fff;
+        box-shadow: 0 4px 10px rgba(0, 200, 83, 0.4);
+    }
+
+    .btn-success:hover {
+        background: linear-gradient(45deg, #64dd17, #00c853);
+        transform: scale(1.05);
+        box-shadow: 0 6px 15px rgba(0, 200, 83, 0.6);
+    }
+
+    table {
+        background: rgba(255,255,255,0.8);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    th {
+        background-color: rgba(0, 0, 0, 0.1);
+        font-weight: 600;
+        text-align: center;
+    }
+
+    td {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    tr:hover {
+        background-color: rgba(255, 255, 255, 0.6);
+        transition: background 0.3s ease;
+    }
+
+    .status {
+        font-weight: 600;
+        padding: 5px 15px;
+        border-radius: 12px;
+    }
+
+    .status.pending {
+        background-color: #ffb300;
+        color: white;
+    }
+
+    .status.approved {
+        background-color: #00c853;
+        color: white;
+    }
+
+    .status.rejected {
+        background-color: #e53935;
+        color: white;
+    }
+</style>
+
+<div class="applications-container">
+    <h2>🎓 Your Applications</h2>
+    <div class="text-end mb-3">
+        <a href="{{ url_for('main.apply') }}" class="btn btn-success">Apply for Admission</a>
+    </div>
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Program</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.id }}</td>
+                <td>{{ app.program }}</td>
+                <td>
+                    {% if app.status == 'Pending' %}
+                        <span class="status pending">{{ app.status }}</span>
+                    {% elif app.status == 'Approved' %}
+                        <span class="status approved">{{ app.status }}</span>
+                    {% elif app.status == 'Rejected' %}
+                        <span class="status rejected">{{ app.status }}</span>
+                    {% else %}
+                        {{ app.status }}
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

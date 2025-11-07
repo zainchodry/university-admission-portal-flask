@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .register-container {
+        max-width: 500px;
+        margin: 80px auto;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        padding: 40px;
+        border-radius: 20px;
+        color: #fff;
+        box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .register-container:hover {
+        transform: scale(1.02);
+    }
+
+    h2 {
+        text-align: center;
+        font-weight: 700;
+        margin-bottom: 25px;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+    }
+
+    label {
+        font-weight: 500;
+        margin-top: 10px;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        border: none;
+        padding: 12px;
+        margin-top: 5px;
+        background: rgba(255,255,255,0.8);
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border: none;
+        border-radius: 25px;
+        padding: 10px 25px;
+        font-weight: 600;
+        transition: 0.3s;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+        box-shadow: 0px 4px 10px rgba(0,123,255,0.4);
+    }
+
+    .btn-outline-info {
+        margin-top: 10px;
+        border-radius: 25px;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .btn-outline-info:hover {
+        background-color: #fff;
+        color: #007bff;
+    }
+
+    p {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 0.9rem;
+    }
+</style>
+
+<div class="register-container">
+    <h2>📝 Create an Account</h2>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.username.label }}
+            {{ form.username(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.email.label }}
+            {{ form.email(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.password.label }}
+            {{ form.password(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.confirm_password.label }}
+            {{ form.confirm_password(class="form-control") }}
+        </div>
+        {{ form.submit(class="btn btn-primary") }}
+
+        <p>
+            Already have an account?  
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline-info btn-sm">Login</a>
+        </p>
+    </form>
+</div>
+{% endblock %}

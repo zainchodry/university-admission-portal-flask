@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        font-family: 'Poppins', sans-serif;
+        min-height: 100vh;
+        color: #fff;
+    }
+
+    .application-container {
+        max-width: 700px;
+        margin: 100px auto;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease;
+    }
+
+    .application-container:hover {
+        transform: scale(1.01);
+    }
+
+    h2 {
+        text-align: center;
+        font-weight: 700;
+        margin-bottom: 25px;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+    }
+
+    .detail-label {
+        font-weight: 600;
+        color: #004c8c;
+        font-size: 1.05rem;
+    }
+
+    .detail-value {
+        background: rgba(255, 255, 255, 0.85);
+        color: #333;
+        padding: 10px 15px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        font-weight: 500;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .status {
+        font-weight: 700;
+        padding: 8px 14px;
+        border-radius: 12px;
+        color: #fff;
+        display: inline-block;
+    }
+
+    .status.Pending {
+        background-color: #ffb300;
+    }
+
+    .status.Approved {
+        background-color: #00c853;
+    }
+
+    .status.Rejected {
+        background-color: #e53935;
+    }
+
+    .btn-back {
+        display: inline-block;
+        margin-top: 25px;
+        background-color: #0288d1;
+        color: #fff;
+        border-radius: 25px;
+        padding: 8px 20px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s ease;
+    }
+
+    .btn-back:hover {
+        background-color: #0277bd;
+        box-shadow: 0 3px 8px rgba(2, 136, 209, 0.4);
+        transform: translateY(-2px);
+    }
+</style>
+
+<div class="application-container">
+    <h2>📄 Application Details</h2>
+
+    <div class="mb-3">
+        <p class="detail-label">Applicant:</p>
+        <div class="detail-value">{{ application.user.name }}</div>
+    </div>
+
+    <div class="mb-3">
+        <p class="detail-label">Program:</p>
+        <div class="detail-value">{{ application.program }}</div>
+    </div>
+
+    <div class="mb-3">
+        <p class="detail-label">Previous Education:</p>
+        <div class="detail-value">{{ application.previous_education }}</div>
+    </div>
+
+    <div class="mb-3">
+        <p class="detail-label">Status:</p>
+        <div class="detail-value">
+            <span class="status {{ application.status }}">{{ application.status }}</span>
+        </div>
+    </div>
+
+    <a href="{{ url_for('main.admin_dashboard') }}" class="btn-back">⬅ Back to Dashboard</a>
+</div>
+{% endblock %}
